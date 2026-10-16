@@ -27,3 +27,6 @@ Sanae/tests/test_zz_exchange.obj
 Sanae/tests/zz_exchange.obj
 Sanae/tests/test_cpmg_3state.exe
 Sanae/tests/test_cpmg_3state.obj
+Sanae/tests/competition_utils.obj
+Sanae/tests/test_competition_utils.exe
+Sanae/tests/test_competition_utils.obj
