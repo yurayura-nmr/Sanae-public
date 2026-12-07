@@ -32,3 +32,5 @@ Sanae/tests/test_competition_utils.exe
 Sanae/tests/test_competition_utils.obj
 Sanae/tests/bin/test_cpmg_3state.exe
 Sanae/tests/bin/test_competition_utils.exe
+Sanae/tests/bin/test_nmr2state_exchange.exe
+Sanae/tests/bin/sanae_simulation.log
