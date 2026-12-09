@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -o test_state ../State.cpp ../Environment.cpp test_state.cpp
+// g++ -std=c++17 -Wall -o bin/test_state ../State.cpp ../Environment.cpp test_state.cpp
 
 #include "../State.h"
 #include "../Environment.h"

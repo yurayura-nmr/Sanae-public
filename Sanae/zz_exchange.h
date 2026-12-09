@@ -89,7 +89,7 @@ namespace Sanae
 	 * @brief Simulate ZZ exchange peak intensities vs mixing time.
 	 *
 	 * Uses Runge-Kutta integration of the longitudinal Bloch-McConnell
-	 * equations — consistent with SANAE philosophy of numerical integration
+	 * equations -- consistent with SANAE philosophy of numerical integration
 	 * rather than analytical solutions, even though analytical forms exist
 	 * for the R1A = R1B case.
 	 *

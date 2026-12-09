@@ -1,3 +1,4 @@
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_zz_exchange ../zz_exchange.cpp ../RungeKutta.cpp test_zz_exchange.cpp
 //  cl /EHsc /std:c++17 /I"..\..\include\eigen3" /Fe:test_zz_exchange.exe ^
 //     ../zz_exchange.cpp ../RungeKutta.cpp test_zz_exchange.cpp
 

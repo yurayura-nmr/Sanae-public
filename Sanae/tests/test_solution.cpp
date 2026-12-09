@@ -1,4 +1,4 @@
-//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o test_solution ../Solution.cpp ../State.cpp ../Environment.cpp ../RungeKutta.cpp ../fileio.cpp test_solution.cpp
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_solution ../Solution.cpp ../State.cpp ../Environment.cpp ../RungeKutta.cpp ../fileio.cpp test_solution.cpp
 
 #include "../Solution.h"
 #include "../State.h"
@@ -41,13 +41,13 @@ int main() {
     B.SetR1(4.0);
     B.SetCS_ppm(2.0, env);  // 2 ppm offset
 
-    // --- 3. Create Solution (2‑state) and set numerical parameters ---
+    // --- 3. Create Solution (2-state) and set numerical parameters ---
     Solution sol(2);
     
-    sol.SetDT(0.0001);          // 100 µs per step
+    sol.SetDT(0.0001);          // 100 us per step
     sol.SetSteps(1000);         // total time = 0.1 s
     sol.SetPF(10);              // print every 10 steps
-    sol.SetMethod(1);           // Runge‑Kutta (1) – Euler (0) not implemented
+    sol.SetMethod(1);           // Runge-Kutta (1) - Euler (0) not implemented
 
     // --- 4. Set exchange matrix: no exchange (only relaxation) ---
     sol.SetNoExchange(A, B);

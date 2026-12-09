@@ -1,4 +1,4 @@
-﻿/*!
+/*!
  * @file bloch_relax.h
  * @brief Demonstration of Bloch free precession and relaxation (no exchange).
  *
@@ -7,7 +7,7 @@
  * differences in T2 and chemical shifts of 2 states A and B influence signal evolution.
  *
  * @note This is a relaxation-only function. Exchange is handled in the
- *       Bloch–McConnell modules.
+ *       Bloch-McConnell modules.
  */
 
 #pragma once

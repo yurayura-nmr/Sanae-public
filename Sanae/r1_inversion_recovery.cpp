@@ -1,5 +1,4 @@
-﻿#include "r1_inversion_recovery.h"
-//#include "Sanae.h"
+#include "r1_inversion_recovery.h"
 #include "State.h"
 #include "Solution.h"
 
@@ -8,23 +7,17 @@ namespace Sanae
 	Eigen::MatrixXcd R1_inversion_recovery(double R1, double R2, double CSppm, double tau, char nucleus, const std::string &output_filename, bool verbose)
 	{
 		/*
-		Simulation of a single spin undergoing longitudinal relaxation with rate R1
-		as part of an inversion recovery experiment:		
+		Inversion recovery of a single spin with longitudinal relaxation rate R1:
 
-		Initial condition:  M_z
-		Complete inversion: Magnetization (M_z -> -M_z)
-		Pulse sequence:     No delay after inversion before detection
-							(i.e., the 90 degree pulse is applied immediately)
+		  180 degree pulse  - delay tau -  90 degree pulse  - acquisition
 
-		Calculate the surviving magnetization after a delay time tau, due to longitudinal relaxation.
+		With complete inversion and Meq = 1, the longitudinal magnetization after
+		the delay is
 
-		Inversion recovery magnetization: Mz(tau) = Meq * (1 - 2 * exp(-tau / T1))
+		  Mz(tau) = 1 - 2 * exp(-R1 * tau)
 
-		NOTE: Meq = 1 is assumed here, so the full formula reduces to
-			  a form proportional to exp(-tau * R1).
-			  See @note in r1_inversion_recovery.h.
-		TODO: if Meq != 1 is ever needed, replace with the full expression:
-			   Meq * (1.0 - 2.0 * std::exp(-tau * R1))		
+		The 90 degree pulse turns Mz(tau) into the initial transverse
+		magnetization of the FID, which is negative for tau < ln(2) / R1.
 		*/
 
 		// --- NMR environment ----------------------------------------------------
@@ -41,7 +34,7 @@ namespace Sanae
 		A.SetR2(R2);
 		A.SetCS_ppm(CSppm, env);
 
-		double Mx_iR = std::exp(-tau * R1);
+		double Mx_iR = 1.0 - 2.0 * std::exp(-tau * R1);
 
 		// Set magnetization at end of inversion recovery for simulation in transverse
 		A.SetInitMag(Mx_iR);
@@ -51,7 +44,7 @@ namespace Sanae
 		Sanae::Solution Solution(1); // Use 1-state integrator
 		Solution.SetVerbose(verbose);
 		Solution.SetNumericPars();	 // Integration parameters		
-		Solution.SetupOneState(A);	 // TODO: rename / change return type — see header @todo
+		Solution.SetupOneState(A);	 // TODO: rename / change return type -- see header @todo
 
 		return Solution.GetLastMagnetization();
 	}

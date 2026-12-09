@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 /**
  * @file heterobivalent_utils.h
@@ -54,8 +54,8 @@ namespace HeterobivalentUtils
 	/**
 	 * @brief Equilibrium dissociation constant, Kd = k_off / k_on.
 	 *
-	 * @param k_off Dissociation rate constant (s⁻¹)
-	 * @param k_on  Association rate constant (M⁻¹ s⁻¹)
+	 * @param k_off Dissociation rate constant (s^-1)
+	 * @param k_on  Association rate constant (M^-1 s^-1)
 	 * @return Kd (M)
 	 */
 	double Kd(double k_off, double k_on);
@@ -64,10 +64,10 @@ namespace HeterobivalentUtils
 	 * @brief Species fractions and site occupancies at a given free ligand
 	 *        concentration.
 	 *
-	 * @param k_on_a  Association rate constant for site A (M⁻¹ s⁻¹)
-	 * @param k_off_a Dissociation rate constant for site A (s⁻¹)
-	 * @param k_on_b  Association rate constant for site B (M⁻¹ s⁻¹)
-	 * @param k_off_b Dissociation rate constant for site B (s⁻¹)
+	 * @param k_on_a  Association rate constant for site A (M^-1 s^-1)
+	 * @param k_off_a Dissociation rate constant for site A (s^-1)
+	 * @param k_on_b  Association rate constant for site B (M^-1 s^-1)
+	 * @param k_off_b Dissociation rate constant for site B (s^-1)
 	 * @param f       Coupling factor between the sites (see file comment)
 	 * @param L       Free ligand concentration (M)
 	 * @param print_results Whether to print a report to std::cout

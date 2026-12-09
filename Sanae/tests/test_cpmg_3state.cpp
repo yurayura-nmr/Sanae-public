@@ -1,3 +1,4 @@
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_cpmg_3state ../cpmg_3state.cpp test_cpmg_3state.cpp
 //  cl /EHsc /std:c++17 /I"..\..\include\eigen3" /Fe:test_cpmg_3state.exe ^
 //     ../cpmg_3state.cpp test_cpmg_3state.cpp
 

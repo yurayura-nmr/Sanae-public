@@ -5,11 +5,11 @@
  * @brief Simulation of NMR exchange dynamics.
  *
  * The `Solution` class manages the numerical integration of state populations
- * or magnetizations under Bloch–McConnell dynamics. For now, it supports two-state
+ * or magnetizations under Bloch-McConnell dynamics. For now, it supports two-state
  * and three-state exchange models:
  *
  *  - Construction of exchange matrices for 2- or 3-state systems
- *  - Configurable numerical integration (Euler or Runge–Kutta)
+ *  - Numerical integration (4th-order Runge-Kutta)
  *  - Logging and output of simulation matrices and vectors
  *  - Helper methods for setting diagonal and cross (exchange) terms
  *
@@ -19,10 +19,6 @@
 #include <string>
 #include "State.h"
 #include "RungeKutta.h"
-
-// Using standard literals for easier handling of complex numbers
-// Removed using namespace std::literals
-// Remember to use literals:: then in Solution.cpp
 
 namespace Sanae
 {
@@ -34,10 +30,8 @@ namespace Sanae
 		Eigen::MatrixXcd last_magnetization_;
 
 		// Numerical parameters for the simulation
-		// double dt_ = 0.001;		 // Time step for the simulation (in seconds)
-		// int num_steps_ = 2000;	 // Total number of time steps in the simulation
 		int method_ = 1;	  // Integration method: 0 = Euler, 1 = Runge-Kutta
-		double dt_ = 0.00001; // 10 µs
+		double dt_ = 0.00001; // 10 us
 
 		int num_steps_ = 20000;	 // 0.2 seconds total
 		int printFrequency_ = 1; // Keep as 1 (or maybe 10 to reduce file size?)

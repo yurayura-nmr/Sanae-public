@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -o test_binding ../binding_utils.cpp test_binding_utils.cpp
+// g++ -std=c++17 -Wall -o bin/test_binding ../binding_utils.cpp test_binding_utils.cpp
 
 #include "../binding_utils.h"
 #include <iostream>

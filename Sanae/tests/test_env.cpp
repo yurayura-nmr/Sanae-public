@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -o test_env ../Environment.cpp test_env.cpp
+// g++ -std=c++17 -Wall -o bin/test_env ../Environment.cpp test_env.cpp
 
 #include "../Environment.h"
 #include <iostream>

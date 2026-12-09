@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -Wextra -I../../include/eigen3/ -o test_cleanex ../cleanex_utils.cpp ../fileio.cpp test_cleanex.cpp
+// g++ -std=c++17 -Wall -Wextra -I../../include/eigen3/ -o bin/test_cleanex ../cleanex_utils.cpp ../fileio.cpp test_cleanex.cpp
 
 #include "../cleanex_utils.h"
 #include <iostream>
@@ -139,7 +139,7 @@ int main()
     }
 
     // ------------------------------------------------------------------
-    // 5. Degenerate case: R1a - R1b + k ≈ 0. Should not crash, and should
+    // 5. Degenerate case: R1a - R1b + k ~= 0. Should not crash, and should
     //    fall back to the TINY-clamped denominator rather than blow up.
     // ------------------------------------------------------------------
     {

@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @file RungeKutta.h
- * @brief Fourth-order Runge–Kutta integrator for complex matrices.
+ * @brief Fourth-order Runge-Kutta integrator for complex matrices.
  *
  * Performs numerical integration of the system of linear differential equations:
  * \f$ \frac{dM}{dt} = A \cdot M \f$
- * using the classic 4th-order Runge–Kutta method.
+ * using the classic 4th-order Runge-Kutta method.
  *
  * @param A         System matrix defining the evolution (Eigen::MatrixXcd).
  * @param M         State vector/matrix to be updated (Eigen::MatrixXcd).

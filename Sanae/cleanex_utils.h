@@ -10,9 +10,9 @@
  *   I(tm) = k / (R1a - R1b + k) * (-exp(-(R1a+k)*tm) + exp(-R1b*tm))
  *
  * where:
- *   k   = NH hydrogen exchange rate with water  (s⁻¹)
- *   R1a = R1 of bulk water                      (s⁻¹, typically ~0.3 s⁻¹)
- *   R1b = R1 of NH proton                       (s⁻¹, typically 1-3 s⁻¹)
+ *   k   = NH hydrogen exchange rate with water  (s^-1)
+ *   R1a = R1 of bulk water                      (s^-1, typically ~0.3 s^-1)
+ *   R1b = R1 of NH proton                       (s^-1, typically 1-3 s^-1)
  *   tm  = CLEANEX mixing time                   (s)
  *
  * The curve rises from 0, reaches a maximum, then decays.
@@ -23,8 +23,8 @@
  * Reference: Hwang et al. JACS 1998, Pellecchia et al. JBNMR 1999.
  * Fitting code reference: GLOVE func_cleanex.cpp
  *
- * @note R1a is the water R1 — measure separately or use ~0.3 s⁻¹ at 298K.
- *       R1b is the NH proton R1 — can be measured from standard R1 experiment
+ * @note R1a is the water R1 -- measure separately or use ~0.3 s^-1 at 298K.
+ *       R1b is the NH proton R1 -- can be measured from standard R1 experiment
  *       or estimated from RelaxationUtils::EstimateR2_N scaled appropriately.
  */
 
@@ -39,9 +39,9 @@ namespace CleanexUtils
 	/**
 	 * @brief Simulate CLEANEX-PM intensity curve I(tm).
 	 *
-	 * @param k          NH exchange rate              (s⁻¹)
-	 * @param R1a        R1 of bulk water              (s⁻¹, default 0.3)
-	 * @param R1b        R1 of NH proton               (s⁻¹)
+	 * @param k          NH exchange rate              (s^-1)
+	 * @param R1a        R1 of bulk water              (s^-1, default 0.3)
+	 * @param R1b        R1 of NH proton               (s^-1)
 	 * @param tm_min     Minimum mixing time           (s)
 	 * @param tm_max     Maximum mixing time           (s)
 	 * @param n_points   Number of mixing time points

@@ -1,4 +1,3 @@
-// #include "Sanae.h"
 #include "Environment.h"
 
 #include <iostream>

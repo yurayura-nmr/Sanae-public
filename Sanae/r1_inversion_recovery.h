@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include <Eigen/Dense>
 #include <string>
@@ -13,15 +13,12 @@
  *
  *     Mz(tau) = Meq * (1 - 2 * exp(-R1 * tau))
  *
- * @note This implementation assumes Meq = 1 (normalized equilibrium
- *       magnetization). The current code computes only the bare decay
- *       factor exp(-R1 * tau), which is equivalent to the full formula
- *       above only under that Meq = 1 assumption. If Meq != 1 is ever
- *       needed, the full expression must be used instead.
+ * @note Meq = 1 (normalized equilibrium magnetization) and complete inversion
+ *       are assumed.
  *
- * A numerical integrator (1-state Bloch equation solver) is used internally to
- * propagate the magnetization under longitudinal relaxation (R1), transverse
- * relaxation (R2), and chemical shift evolution.
+ * After the delay, a 90 degree pulse turns Mz(tau) into the initial transverse
+ * magnetization, which is then propagated numerically (1-state Bloch equation
+ * solver) under transverse relaxation (R2) and chemical shift evolution.
  *
  * The function sets up:
  *  - A spectrometer environment (e.g., 700 MHz, selected nucleus)
@@ -33,12 +30,6 @@
  * This is an educational, minimal example meant to illustrate T1 dynamics.
  * It is analogous in spirit to `bloch_relax()` and may be used in the same style.
  *
- * @todo Currently returns void; result is only observable via whatever
- *       Sanae::Solution::SetupOneState() does internally (e.g. file output).
- *       Consider returning the simulated magnetization trace (or a scalar
- *       Mz(tau) value) so this function is directly testable and so callers
- *       can use the trace programmatically (e.g. for ML training data
- *       generation from simulated R1 experiments/spectra).
  * @todo Sanae::Solution::SetupOneState() is a misnomer (it solves and writes
  *       output, not just "sets up") and itself returns void. A future
  *       revision should have it return the Eigen::MatrixXcd trace, which
@@ -78,7 +69,7 @@
  * @param output_filename
  *     Path to write the simulated magnetization trace to. Defaults to
  *     "r1_inversion_recovery_output.txt". Pass a custom path (e.g. a temp
- *     file) if you don't want to overwrite a shared default output file —
+ *     file) if you don't want to overwrite a shared default output file --
  *     useful for tests.
  *
  * @return

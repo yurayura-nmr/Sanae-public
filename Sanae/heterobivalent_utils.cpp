@@ -1,4 +1,4 @@
-﻿#include "heterobivalent_utils.h"
+#include "heterobivalent_utils.h"
 
 #include <iomanip>
 #include <iostream>
@@ -27,8 +27,8 @@ namespace HeterobivalentUtils
 			std::cout << " L:       " << L << " M\n";
 
 			std::cout << "\nEquilibrium Constants (Kd):\n";
-			std::cout << " Site A: " << results.Kd_a * 1E6 << " μM\n";
-			std::cout << " Site B: " << results.Kd_b * 1E6 << " μM\n";
+			std::cout << " Site A: " << results.Kd_a * 1E6 << " uM\n";
+			std::cout << " Site B: " << results.Kd_b * 1E6 << " uM\n";
 
 			std::cout << "\nFractional Species Distribution:\n";
 			std::cout << " Free (neither bound):    " << results.frac_free << '\n';

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file Environment.h
  * @brief Defines the NMR environment parameters for Sanae simulations.
  *

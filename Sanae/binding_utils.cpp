@@ -1,4 +1,4 @@
-﻿#include <iostream>
+#include <iostream>
 #include <cmath>
 #include <algorithm>
 
@@ -13,22 +13,22 @@ namespace BindingUtils
 	 * For equilibrium: P + L <-> PL
 	 * Kd = [P][L]/[PL]
 	 *
-	 * Solves: [PL] = (P₀ + L₀ + Kd - √((P₀ + L₀ + Kd)² - 4P₀L₀)) / 2
+	 * Solves: [PL] = (P0 + L0 + Kd - sqrt((P0 + L0 + Kd)^2 - 4P0L0)) / 2
 	 *
 	 * NOTE:
 	 * This implementation returns the fraction of protein binding sites occupied,
-	 * i.e., [PL] / P₀. While the quadratic expression for [PL] is symmetric in P₀ and L₀,
+	 * i.e., [PL] / P0. While the quadratic expression for [PL] is symmetric in P0 and L0,
 	 * the final normalization is not.
-	 * Interchanging P₀ and L₀ will therefore change the result.
+	 * Interchanging P0 and L0 will therefore change the result.
 	 *
 	 * A common mistake is to swap protein and ligand concentrations when calling this method,
 	 * which leads to physically inconsistent or misleading occupancy values. Please ensure that:
-	 *   - protein_total corresponds to P₀ (binding sites)
-	 *   - ligand_total corresponds to L₀ (binding partner)
+	 *   - protein_total corresponds to P0 (binding sites)
+	 *   - ligand_total corresponds to L0 (binding partner)
 	 *
-	 * @param protein_total Total protein concentration (μM)
-	 * @param ligand_total Total ligand concentration (μM)
-	 * @param kd Equilibrium dissociation constant (μM)
+	 * @param protein_total Total protein concentration (uM)
+	 * @param ligand_total Total ligand concentration (uM)
+	 * @param kd Equilibrium dissociation constant (uM)
 	 * @return Fraction of protein binding sites occupied (0.0 to 1.0)
 	 */
 
@@ -57,9 +57,9 @@ namespace BindingUtils
 	 * Comprehensive single-site binding analysis with detailed output.
 	 * Uses exact quadratic solution - valid for all concentration ranges.
 	 *
-	 * @param protein_total Total protein concentration (μM)
-	 * @param ligand_total Total ligand concentration (μM)
-	 * @param kd Equilibrium dissociation constant (μM)
+	 * @param protein_total Total protein concentration (uM)
+	 * @param ligand_total Total ligand concentration (uM)
+	 * @param kd Equilibrium dissociation constant (uM)
 	 */
 
 	void SingleSiteBinding(double protein_total, double ligand_total, double kd)
@@ -86,15 +86,15 @@ namespace BindingUtils
 
 		std::cout << "\n========== SINGLE-SITE BINDING ANALYSIS ==========" << std::endl;
 		std::cout << "Initial Conditions:" << std::endl;
-		std::cout << "  Total Protein [P0] = " << protein_total << " μM" << std::endl;
-		std::cout << "  Total Ligand  [L0] = " << ligand_total << " μM" << std::endl;
-		std::cout << "  Kd                  = " << kd << " μM" << std::endl;
+		std::cout << "  Total Protein [P0] = " << protein_total << " uM" << std::endl;
+		std::cout << "  Total Ligand  [L0] = " << ligand_total << " uM" << std::endl;
+		std::cout << "  Kd                  = " << kd << " uM" << std::endl;
 		std::cout << "  Ligand excess ratio = " << excess_ratio << "x" << std::endl;
 
 		std::cout << "\nEquilibrium Concentrations (exact solution):" << std::endl;
-		std::cout << "  Complex [PL] = " << complex_conc << " μM" << std::endl;
-		std::cout << "  Free Protein [P] = " << free_protein << " μM" << std::endl;
-		std::cout << "  Free Ligand  [L] = " << free_ligand << " μM" << std::endl;
+		std::cout << "  Complex [PL] = " << complex_conc << " uM" << std::endl;
+		std::cout << "  Free Protein [P] = " << free_protein << " uM" << std::endl;
+		std::cout << "  Free Ligand  [L] = " << free_ligand << " uM" << std::endl;
 
 		std::cout << "\nBinding Results:" << std::endl;
 		std::cout << "  Fraction Bound (exact)  = " << fraction_bound_exact
@@ -124,15 +124,15 @@ namespace BindingUtils
 		std::cout << "\n========== TWO-SITE INDEPENDENT BINDING ANALYSIS ==========" << std::endl;
 
 		std::cout << "Initial Conditions:" << std::endl;
-		std::cout << "  Total Protein [P0] = " << protein_total << " μM" << std::endl;
-		std::cout << "  Total Ligand  [L0] = " << ligand_total << " μM" << std::endl;
-		std::cout << "  Kd1                = " << kd1 << " μM" << std::endl;
-		std::cout << "  Kd2                = " << kd2 << " μM" << std::endl;
+		std::cout << "  Total Protein [P0] = " << protein_total << " uM" << std::endl;
+		std::cout << "  Total Ligand  [L0] = " << ligand_total << " uM" << std::endl;
+		std::cout << "  Kd1                = " << kd1 << " uM" << std::endl;
+		std::cout << "  Kd2                = " << kd2 << " uM" << std::endl;
 
 		std::cout << "\nPer-Site Occupancy:" << std::endl;
-		std::cout << "  Site 1 occupancy (θ1) = " << theta1
+		std::cout << "  Site 1 occupancy (theta1) = " << theta1
 				  << " (" << theta1 * 100.0 << "%)" << std::endl;
-		std::cout << "  Site 2 occupancy (θ2) = " << theta2
+		std::cout << "  Site 2 occupancy (theta2) = " << theta2
 				  << " (" << theta2 * 100.0 << "%)" << std::endl;
 
 		std::cout << "\nBinding Results:" << std::endl;
@@ -167,18 +167,18 @@ namespace BindingUtils
 		std::cout << "\n========== THREE-SITE INDEPENDENT BINDING ANALYSIS ==========" << std::endl;
 
 		std::cout << "Initial Conditions:" << std::endl;
-		std::cout << "  Total Protein [P0] = " << protein_total << " μM" << std::endl;
-		std::cout << "  Total Ligand  [L0] = " << ligand_total << " μM" << std::endl;
-		std::cout << "  Kd1                = " << kd1 << " μM" << std::endl;
-		std::cout << "  Kd2                = " << kd2 << " μM" << std::endl;
-		std::cout << "  Kd3                = " << kd3 << " μM" << std::endl;
+		std::cout << "  Total Protein [P0] = " << protein_total << " uM" << std::endl;
+		std::cout << "  Total Ligand  [L0] = " << ligand_total << " uM" << std::endl;
+		std::cout << "  Kd1                = " << kd1 << " uM" << std::endl;
+		std::cout << "  Kd2                = " << kd2 << " uM" << std::endl;
+		std::cout << "  Kd3                = " << kd3 << " uM" << std::endl;
 
 		std::cout << "\nPer-Site Occupancy:" << std::endl;
-		std::cout << "  Site 1 occupancy (θ1) = " << theta1
+		std::cout << "  Site 1 occupancy (theta1) = " << theta1
 				  << " (" << theta1 * 100.0 << "%)" << std::endl;
-		std::cout << "  Site 2 occupancy (θ2) = " << theta2
+		std::cout << "  Site 2 occupancy (theta2) = " << theta2
 				  << " (" << theta2 * 100.0 << "%)" << std::endl;
-		std::cout << "  Site 3 occupancy (θ3) = " << theta3
+		std::cout << "  Site 3 occupancy (theta3) = " << theta3
 				  << " (" << theta3 * 100.0 << "%)" << std::endl;
 
 		std::cout << "\nBinding Results:" << std::endl;
@@ -195,17 +195,17 @@ namespace BindingUtils
 	 * at a specific anchor point where protein_total and ligand_total are known.
 	 *
 	 * This uses the exact quadratic solution for the free ligand concentration:
-	 *   [PL] = (P₀ + L₀ + Kd - sqrt((P₀ + L₀ + Kd)² - 4P₀L₀)) / 2
-	 *   L_free = L₀ - [PL]
+	 *   [PL] = (P0 + L0 + Kd - sqrt((P0 + L0 + Kd)^2 - 4P0L0)) / 2
+	 *   L_free = L0 - [PL]
 	 *
 	 * Then: koff = kex / (1 + L_free / Kd)
 	 *
-	 * @param protein_total Total protein concentration at the anchor (μM)
-	 * @param ligand_total  Total ligand concentration at the anchor (μM)
-	 * @param kd            Dissociation constant (μM)
-	 * @param kex_meas      Measured exchange rate at the anchor (s⁻¹)
-	 * @return              Intrinsic off-rate koff (s⁻¹)
-	 * @throws std::invalid_argument if inputs are invalid (non‑positive or kex ≤ 0)
+	 * @param protein_total Total protein concentration at the anchor (uM)
+	 * @param ligand_total  Total ligand concentration at the anchor (uM)
+	 * @param kd            Dissociation constant (uM)
+	 * @param kex_meas      Measured exchange rate at the anchor (s^-1)
+	 * @return              Intrinsic off-rate koff (s^-1)
+	 * @throws std::invalid_argument if inputs are invalid (non-positive or kex <= 0)
 	 */
 
 	double CalculateOffRateFromKex(double protein_total,
@@ -247,16 +247,16 @@ namespace BindingUtils
 		std::cout << "  KINETIC RATE ESTIMATION (from kex)\n";
 		std::cout << "========================================\n";
 		std::cout << "Input parameters:\n";
-		std::cout << "  Protein at anchor  = " << protein_total << " µM\n";
-		std::cout << "  Ligand at anchor   = " << ligand_total << " µM\n";
-		std::cout << "  Kd                 = " << kd << " µM\n";
-		std::cout << "  kex (measured)     = " << kex_meas << " s⁻¹\n";
+		std::cout << "  Protein at anchor  = " << protein_total << " uM\n";
+		std::cout << "  Ligand at anchor   = " << ligand_total << " uM\n";
+		std::cout << "  Kd                 = " << kd << " uM\n";
+		std::cout << "  kex (measured)     = " << kex_meas << " s^-1\n";
 		std::cout << "\nComputed equilibrium:\n";
-		std::cout << "  [PL] (complex)     = " << PL << " µM\n";
-		std::cout << "  L_free             = " << L_free << " µM\n";
+		std::cout << "  [PL] (complex)     = " << PL << " uM\n";
+		std::cout << "  L_free             = " << L_free << " uM\n";
 		std::cout << "\nResult:\n";
-		std::cout << "  koff (intrinsic)   = " << koff << " s⁻¹\n";
-		std::cout << "  kon                = " << koff / kd << " µM⁻¹s⁻¹\n";
+		std::cout << "  koff (intrinsic)   = " << koff << " s^-1\n";
+		std::cout << "  kon                = " << koff / kd << " uM^-1s^-1\n";
 		std::cout << "========================================\n\n";
 
 		return koff;

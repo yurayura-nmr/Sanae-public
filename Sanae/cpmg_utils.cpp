@@ -6,8 +6,8 @@
  * The internal calcR2eff() function mirrors the calc_R2() routine from
  * the GLOVE fitting program (Richards et al.).
  *
- * @note  The x-axis convention follows GLOVE: nu_CPMG in Hz == 1/tcp in s⁻¹.
- *        These are numerically identical; no 2π conversion is needed.
+ * @note  The x-axis convention follows GLOVE: nu_CPMG in Hz == 1/tcp in s^-1.
+ *        These are numerically identical; no 2pi conversion is needed.
  * @todo  Move output from RexVsField and R1rhoDispersion to fileio.cpp
  */
 
@@ -32,27 +32,27 @@ namespace DispersionUtils
 	 *
 	 * Full Carver-Richards expression:
 	 * @code
-	 *   psi  = kex² - dw²
-	 *   zeta = 2 · dw · kex · (pA - pB)
-	 *   norm = sqrt(psi² + zeta²)
-	 *   D±   = ½ ( ±1 + (kex² + dw²) / norm )
-	 *   η±   = (tcp / 2√2) · sqrt(norm ± psi)        — both real since norm ≥ |psi|
-	 *   R2eff = R20 + (kex/2) · { 1 - (2/tcp·kex) · acosh[ D+·cosh(η+) - D-·cosh(η-) ] }
+	 *   psi  = kex^2 - dw^2
+	 *   zeta = 2 * dw * kex * (pA - pB)
+	 *   norm = sqrt(psi^2 + zeta^2)
+	 *   D+/-   = (1/2) ( +/-1 + (kex^2 + dw^2) / norm )
+	 *   eta+/-   = (tcp / (2*sqrt(2))) * sqrt(norm +/- psi)        -- both real since norm >= |psi|
+	 *   R2eff = R20 + (kex/2) * { 1 - (2/tcp*kex) * acosh[ D+*cosh(eta+) - D-*cosh(eta-) ] }
 	 * @endcode
 	 *
 	 * @param tcp   Pulse spacing, 1/nu_CPMG                      (s)
-	 * @param kex   Total exchange rate kAB + kBA                 (s⁻¹)
+	 * @param kex   Total exchange rate kAB + kBA                 (s^-1)
 	 * @param dw    Chemical shift difference in angular frequency (rad/s)
 	 * @param pA    Population of major state A                   (unitless)
-	 * @param R20   Intrinsic transverse relaxation rate          (s⁻¹)
-	 * @return      Effective transverse relaxation rate R2eff    (s⁻¹)
+	 * @param R20   Intrinsic transverse relaxation rate          (s^-1)
+	 * @return      Effective transverse relaxation rate R2eff    (s^-1)
 	 */
 
 	static double calcR2eff(double tcp, // pulse spacing (s)
-							double kex, // total exchange rate (s⁻¹)
+							double kex, // total exchange rate (s^-1)
 							double dw,	// chemical shift difference (rad/s)
 							double pA,	// population of major state
-							double R20) // intrinsic R2 (s⁻¹)
+							double R20) // intrinsic R2 (s^-1)
 	{
 		const double pB = 1.0 - pA;
 		const double dw2 = dw * dw;
@@ -119,7 +119,7 @@ namespace DispersionUtils
 						const std::string &label,
 						const std::string &filename)
 	{
-		// Convert ppm → rad/s: dw(rad/s) = dw(ppm) * gamma * B0(MHz) * 2π
+		// Convert ppm -> rad/s: dw(rad/s) = dw(ppm) * gamma * B0(MHz) * 2pi
 		const double dw_rads = dw_ppm * gamma * B0_MHz * 2.0 * PI;
 
 		const double pB = 1.0 - pA;
@@ -132,15 +132,15 @@ namespace DispersionUtils
 			printf("  %s\n", label.c_str());
 		printf("--------------------------------------------------------\n");
 		printf("  pA = %.4f   pB = %.4f\n", pA, pB);
-		printf("  kex = %.1f s⁻¹\n", kex);
+		printf("  kex = %.1f s^-1\n", kex);
 		printf("  dw = %.3f ppm  (%.2f rad/s)\n", dw_ppm, dw_rads);
 		printf("  B0 = %.1f MHz   gamma = %.4f\n", B0_MHz, gamma);
-		printf("  R20 = %.2f s⁻¹\n", R20);
-		printf("  nu_CPMG range: %.1f – %.1f Hz (%zu points)\n",
+		printf("  R20 = %.2f s^-1\n", R20);
+		printf("  nu_CPMG range: %.1f - %.1f Hz (%zu points)\n",
 			   nu_min, nu_max, n_points);
 		printf("--------------------------------------------------------\n");
-		// nu_CPMG (Hz) == 1/tcp (s⁻¹) — numerically identical, GLOVE plots the latter
-		printf("  %-16s  %s\n", "nu_CPMG (Hz) = 1/tcp (s⁻¹) [GLOVE]", "R2eff (s⁻¹)");
+		// nu_CPMG (Hz) == 1/tcp (s^-1) -- numerically identical, GLOVE plots the latter
+		printf("  %-16s  %s\n", "nu_CPMG (Hz) = 1/tcp (s^-1) [GLOVE]", "R2eff (s^-1)");
 		printf("  %-16s  %s\n", "------------------------------------", "-----------");
 
 		std::vector<double> nu_vec(n_points), R2eff_vec(n_points);
@@ -227,23 +227,23 @@ namespace DispersionUtils
 		printf("\n");
 		printf("================================================================\n");
 		printf("  %s\n", label.c_str());
-		printf("  Rex = pA*pB*kex / (1 + (kex/dw)²)  [Palmer et al. 2001]\n");
-		printf("  alpha = d(ln Rex)/d(ln dw)  — field dependence parameter\n");
+		printf("  Rex = pA*pB*kex / (1 + (kex/dw)^2)  [Palmer et al. 2001]\n");
+		printf("  alpha = d(ln Rex)/d(ln dw)  -- field dependence parameter\n");
 		printf("----------------------------------------------------------------\n");
-		printf("  kex    = %.1f s⁻¹\n", kex);
+		printf("  kex    = %.1f s^-1\n", kex);
 		printf("  pA     = %.3f   pB = %.3f\n", pA, pB);
 		printf("  dw     = %.3f ppm\n", dw_ppm);
 		printf("  gamma  = %.4f\n", gamma);
 		printf("\n");
-		printf("  NOTE: approximation valid when pA > 0.7 and R2A ≈ R2B.\n");
+		printf("  NOTE: approximation valid when pA > 0.7 and R2A ~= R2B.\n");
 		printf("  For pA < 0.7 use Carver-Richards (run_carver_richards).\n");
 		printf("----------------------------------------------------------------\n");
 
 		// Regime limits for reference
-		// Slow limit: Rex → pB*kex (B0-independent)
-		// Fast limit: Rex → pA*pB*dw²/kex (Rex ∝ B0²)
+		// Slow limit: Rex -> pB*kex (B0-independent)
+		// Fast limit: Rex -> pA*pB*dw^2/kex (Rex proportional to B0^2)
 		printf("  Limiting values (B0-independent reference):\n");
-		printf("    Slow exchange limit  Rex → pB*kex       = %.2f s⁻¹\n",
+		printf("    Slow exchange limit  Rex -> pB*kex       = %.2f s^-1\n",
 			   pB * kex);
 		printf("    (Rex approaches this from below as dw decreases / B0 decreases)\n");
 		printf("----------------------------------------------------------------\n");
@@ -259,7 +259,7 @@ namespace DispersionUtils
 		std::vector<double> B0_vec, dw_vec, Rex_vec, alpha_vec;
 
 		// Need two adjacent points to compute alpha numerically
-		// alpha = d(ln Rex)/d(ln dw) ≈ Δ(ln Rex)/Δ(ln dw)
+		// alpha = d(ln Rex)/d(ln dw) ~= Delta(ln Rex)/Delta(ln dw)
 		// Compute at all fields first, then differentiate
 
 		for (double B0 : B0_list)
@@ -317,8 +317,8 @@ namespace DispersionUtils
 		}
 
 		printf("================================================================\n");
-		printf("  Fast limit Rex(B0) ∝ B0²: confirm by alpha → 2 at high field\n");
-		printf("  Slow limit Rex(B0) const: confirm by alpha → 0 at low field\n");
+		printf("  Fast limit Rex(B0) proportional to B0^2: confirm by alpha -> 2 at high field\n");
+		printf("  Slow limit Rex(B0) const: confirm by alpha -> 0 at low field\n");
 		printf("================================================================\n\n");
 
 		// --- Write output file ---
@@ -333,7 +333,7 @@ namespace DispersionUtils
 		}
 
 		out << "# SANAE Rex vs B0 field dependence\n";
-		out << "# kex   = " << kex << " s⁻¹\n";
+		out << "# kex   = " << kex << " s^-1\n";
 		out << "# pA    = " << pA << "\n";
 		out << "# dw    = " << dw_ppm << " ppm\n";
 		out << "# gamma = " << gamma << "\n";
@@ -384,31 +384,31 @@ namespace DispersionUtils
 		printf("  Model: Miloushev (General Exchange Regime)\n");
 		printf("  Accounts for asymmetric, state-specific tilt angles (theta_A, theta_B)\n");
 		printf("----------------------------------------------------------------\n");
-		printf("  kex    = %.1f s⁻¹\n", kex);
+		printf("  kex    = %.1f s^-1\n", kex);
 		printf("  pA     = %.3f   pB = %.3f\n", pA, pB);
 		printf("  dw     = %.3f ppm  (%.2f rad/s)\n", dw_ppm, dw_rads);
-		printf("  R1     = %.3f s⁻¹\n", R1);
-		printf("  R2     = %.3f s⁻¹\n", R2);
+		printf("  R1     = %.3f s^-1\n", R1);
+		printf("  R2     = %.3f s^-1\n", R2);
 		printf("  B0     = %.0f MHz   gamma = %.4f\n", b0_mhz, gamma);
 		printf("----------------------------------------------------------------\n");
 
 		if (scan_offset)
 		{
-			printf("  Scan mode: OFF-RESONANCE — vary dOmega at fixed omega1\n");
+			printf("  Scan mode: OFF-RESONANCE -- vary dOmega at fixed omega1\n");
 			printf("  Fixed omega1  = %.1f Hz\n", omega1_min_hz);
-			printf("  dOmega range  = %.1f – %.1f Hz\n", dOmega_min_hz, dOmega_max_hz);
+			printf("  dOmega range  = %.1f - %.1f Hz\n", dOmega_min_hz, dOmega_max_hz);
 		}
 		else
 		{
-			printf("  Scan mode: SPIN-LOCK FIELD — vary omega1 at fixed dOmega\n");
+			printf("  Scan mode: SPIN-LOCK FIELD -- vary omega1 at fixed dOmega\n");
 			printf("  Fixed dOmega  = %.2f Hz\n", dOmega_hz);
-			printf("  omega1 range  = %.1f – %.1f Hz\n", omega1_min_hz, omega1_max_hz);
+			printf("  omega1 range  = %.1f - %.1f Hz\n", omega1_min_hz, omega1_max_hz);
 		}
 
 		printf("----------------------------------------------------------------\n");
 		printf("  %-12s  %-12s  %-10s  %-8s  %-10s  %-10s  %-10s\n",
 			   scan_offset ? "dOmega(Hz)" : "nu1 (Hz)",
-			   "weff_avg(Hz)", "theta_avg", "sin²θ_avg",
+			   "weff_avg(Hz)", "theta_avg", "sin^2(theta)_avg",
 			   "Rex", "R1rho", "R2_obs");
 		printf("  %-12s  %-12s  %-10s  %-8s  %-10s  %-10s  %-10s\n",
 			   "------------", "------------", "----------", "--------",
@@ -506,13 +506,13 @@ namespace DispersionUtils
 			return;
 		}
 
-		out << "# R1rho dispersion simulation — Miloushev & Bushweller Analytical Model\n";
+		out << "# R1rho dispersion simulation -- Miloushev & Bushweller Analytical Model\n";
 		out << "# scan_mode  = " << scan_mode << "\n";
-		out << "# kex        = " << kex << " s⁻¹\n";
+		out << "# kex        = " << kex << " s^-1\n";
 		out << "# pA         = " << pA << "\n";
 		out << "# dw_ppm     = " << dw_ppm << " ppm\n";
-		out << "# R1         = " << R1 << " s⁻¹\n";
-		out << "# R2         = " << R2 << " s⁻¹\n";
+		out << "# R1         = " << R1 << " s^-1\n";
+		out << "# R2         = " << R2 << " s^-1\n";
 
 		if (scan_offset)
 		{

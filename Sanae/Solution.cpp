@@ -2,7 +2,6 @@
 #include "State.h"
 #include "RungeKutta.h"
 #include "fileio.h"
-// #include "noise.h"
 
 #include <iostream>
 
@@ -107,7 +106,6 @@ namespace Sanae
 				  << "Integration timestep (= FID point spacing)   [s] = " << dt_ << "\n"
 				  << "Number of timesteps (= total FID points)         = " << num_steps_ << "\n"
 				  << "Output frequency                                 = " << printFrequency_ << "\n"
-				  //<< "Integration method (0: Euler | 1: Runge-Kutta)   = " << method_ << "\n"
 				  << std::endl;
 	}
 
@@ -122,10 +120,6 @@ namespace Sanae
 		const double first_id_ = FirstState.GetID();   // Get the ID of the first state
 		const double second_id_ = SecondState.GetID(); // Get the ID of the second state
 		K_(second_id_, first_id_) = k_ij;			   // Update the exchange matrix with the cross-term value
-
-		// Debug: Print the updated exchange matrix and the involved states
-		// std::cout << "\n[ ... Adding cross-term to exchange matrix ... ]\n"
-		//		  << K_ << "\nfor exchange between: " << first_id_ << " and " << second_id_ << "\n";
 	}
 
 	void Solution::SetDiagonaltermsTwoState(const double k_11, const double k_22, Sanae::State FirstState, Sanae::State SecondState)
@@ -140,10 +134,6 @@ namespace Sanae
 		// Update the diagonal terms: for a two-state system, this is straightforward
 		K_(first_id_, first_id_) = -k_11;
 		K_(second_id_, second_id_) = -k_22;
-
-		// Debug: Print the updated matrix and the states involved in the decay process
-		// std::cout << "[ ... Adding diagonal-term to exchange matrix ... ]\n"
-		//		  << K_ << "\nfor decay of: " << first_id_ << " due to the presence of State " << second_id_ << " \n";
 	}
 
 	void Solution::SetDiagonaltermsThreeState(const double k_11, const double k_22, const double k_33, Sanae::State FirstState, Sanae::State SecondState, Sanae::State ThirdState)
@@ -160,10 +150,6 @@ namespace Sanae
 		K_(first_id_, first_id_) = -k_11;	// Decay for first state (A)
 		K_(second_id_, second_id_) = -k_22; // Decay for second state (B), combines contributions from A and C
 		K_(third_id_, third_id_) = -k_33;	// Decay for third state (C)
-
-		// Debug: Print the updated matrix and the states involved in the decay process
-		// std::cout << "[ ... Adding diagonal-term to exchange matrix ... ]\n"
-		//		  << K_ << "\nfor decay of: " << first_id_ << " due to the presence of State " << second_id_ << " \n";
 	}
 
 	void Solution::SetupThreeState(Sanae::State &StateA, Sanae::State &StateB, Sanae::State &StateC)
@@ -218,9 +204,6 @@ namespace Sanae
 						  << std::endl;
 			}
 			RungeKutta(A, M, dt_, num_steps_);
-
-			// Optional add noise
-			// AddGaussianNoise(M, 0.0, -1);
 		}
 
 		// Extract solved magnetization for each state: A, B, and C
@@ -236,9 +219,6 @@ namespace Sanae
 				  << M_zero.real() << std::endl;
 		std::cout << "\n[... Relaxation matrix determining the physics of the 3-state exchange process ...]\nA = \n"
 				  << A << std::endl;
-
-		// Debug
-		// std::cout << "\n[... Time Evolution of total Magnetization A+B throughout the experiment ...]\n[M+(t)] = \n" << M_plus_AB << std::endl;
 
 		// Open output file to store magnetization data
 		if (!writeMagnetizationToFile(M_plus_ABC, output_filename_, dt_, num_steps_, printFrequency_))

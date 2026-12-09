@@ -1,11 +1,11 @@
-﻿#pragma once
+#pragma once
 
 /**
  * @file State.h
  * @brief Represents a single spin or state in NMR simulations.
  *
  * The `State` class encapsulates all relevant properties of a spin/state
- * used in Bloch–McConnell or relaxation simulations, including:
+ * used in Bloch-McConnell or relaxation simulations, including:
  *  - Initial magnetization
  *  - Longitudinal (R1) and transverse (R2) relaxation rates
  *  - Chemical shift (ppm, Hz, rad/s)

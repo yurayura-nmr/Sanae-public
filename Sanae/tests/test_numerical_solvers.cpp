@@ -1,3 +1,4 @@
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_numerical_solvers test_numerical_solvers.cpp
 //  cl /EHsc /std:c++17 /I"..\..\include\eigen3" /Fe:test_numerical_solvers.exe test_numerical_solvers.cpp
 
 #include "../numerical_solvers.h"

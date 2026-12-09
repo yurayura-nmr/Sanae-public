@@ -1,3 +1,5 @@
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_rungekutta ../RungeKutta.cpp test_rungekutta.cpp
+
 #include "../RungeKutta.h"
 #include <iostream>
 #include <Eigen/Core>
@@ -41,7 +43,7 @@ int main() {
         assert(pass);
     }
 
-    // ---------- Test 2: Decay A = -λ I (M should decay) ----------
+    // ---------- Test 2: Decay A = -lambda I (M should decay) ----------
     {
         const double lambda = 2.0;
         MatrixXcd A_decay = -lambda * MatrixXcd::Identity(n, n);
@@ -50,7 +52,7 @@ int main() {
 
         RungeKutta(A_decay, M, dt, num_steps + 1);
 
-        // Analytical: M(t) = exp(-λ t) * M(0)
+        // Analytical: M(t) = exp(-lambda t) * M(0)
         double t = 0.0;
         bool pass = true;
         for (int i = 0; i <= num_steps; ++i) {
@@ -65,19 +67,19 @@ int main() {
         assert(pass);
     }
 
-    // ---------- Test 3: Oscillation A = i * ω (skew-hermitian) ----------
+    // ---------- Test 3: Oscillation A = i * omega (skew-hermitian) ----------
     {
         const double omega = 1.5;
         MatrixXcd A_osc(n, n);
         A_osc.setIdentity();
-        A_osc *= std::complex<double>(0.0, omega);  // i*ω
+        A_osc *= std::complex<double>(0.0, omega);  // i*omega
 
         MatrixXcd M(n, num_steps + 1);
         M.col(0) = VectorXcd::Random(n);
 
         RungeKutta(A_osc, M, dt, num_steps + 1);
 
-        // Analytical: M(t) = exp(i ω t) * M(0)
+        // Analytical: M(t) = exp(i omega t) * M(0)
         double t = 0.0;
         bool pass = true;
         for (int i = 0; i <= num_steps; ++i) {

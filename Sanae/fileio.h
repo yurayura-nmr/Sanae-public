@@ -54,7 +54,7 @@ namespace Sanae
      * @brief Append a matrix to the simulation log file (sanae_simulation.log).
      *
      * @param message    Descriptive text to prepend.
-     * @param matrix     Matrix to log (read‑only).
+     * @param matrix     Matrix to log (read-only).
      */
     void appendToLog(const std::string &message, const Eigen::MatrixXcd &matrix);
 
@@ -62,7 +62,7 @@ namespace Sanae
      * @brief Append a vector to the simulation log file (sanae_simulation.log).
      *
      * @param message    Descriptive text to prepend.
-     * @param vector     Vector to log (read‑only).
+     * @param vector     Vector to log (read-only).
      */
     void appendToLog(const std::string &message, const Eigen::VectorXcd &vector);
 

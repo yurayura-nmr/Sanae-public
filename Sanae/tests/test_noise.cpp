@@ -1,4 +1,4 @@
-//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o test_noise ../noise.cpp test_noise.cpp
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_noise ../noise.cpp test_noise.cpp
 
 #include "../noise.h"
 
@@ -175,7 +175,7 @@ int main()
 	// -------------------------------------------------------------
 	std::cout << "\n--- Degenerate single-column matrix ---\n";
 	{
-		// Only col=0 (t=0) exists — loop body never executes
+		// Only col=0 (t=0) exists -- loop body never executes
 		Eigen::MatrixXcd M = MakeTestMatrix(3, 1);
 		Eigen::MatrixXcd M_ref = M;
 

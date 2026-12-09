@@ -3,7 +3,7 @@
 
 void AddGaussianNoise(Eigen::MatrixXcd &M, double sigma, int seed)
 {
-	// No-op if noise is disabled — avoids any random number overhead
+	// No-op if noise is disabled -- avoids any random number overhead
 	if (sigma <= 0.0)
 		return;
 
@@ -23,7 +23,7 @@ void AddGaussianNoise(Eigen::MatrixXcd &M, double sigma, int seed)
 	std::normal_distribution<double> dist(0.0, sigma);
 
 	// Add independent Gaussian noise to real (Mx) and imaginary (My) channels
-	// Skip col=0 — this is M(t=0), the initial condition, which must remain exact
+	// Skip col=0 -- this is M(t=0), the initial condition, which must remain exact
 	for (Eigen::Index col = 1; col < M.cols(); ++col)
 		for (Eigen::Index row = 0; row < M.rows(); ++row)
 			M(row, col) += std::complex<double>(dist(gen), dist(gen));

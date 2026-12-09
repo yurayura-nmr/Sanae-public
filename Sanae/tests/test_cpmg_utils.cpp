@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -Wextra -I../../include/eigen3/ -o test_cpmg ../cpmg_utils.cpp ../fileio.cpp test_cpmg_utils.cpp
+// g++ -std=c++17 -Wall -Wextra -I../../include/eigen3/ -o bin/test_cpmg ../cpmg_utils.cpp ../fileio.cpp test_cpmg_utils.cpp
 
 #include "../cpmg_utils.h"
 #include <iostream>
@@ -51,7 +51,7 @@ int main()
 
     // NOTE: "gamma" here is the gyromagnetic ratio RELATIVE TO 1H
     // (dimensionless, ~0.101 for 15N), and B0_MHz is the PROTON
-    // spectrometer frequency — not Environment.cpp's MHz/T convention.
+    // spectrometer frequency -- not Environment.cpp's MHz/T convention.
     const double gamma_15N_relative = 0.1010;
     const double pA = 0.90;
     const double kex = 2000.0;

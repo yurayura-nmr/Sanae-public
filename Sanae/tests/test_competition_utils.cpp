@@ -1,3 +1,4 @@
+//  g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_competition_utils ../competition_utils.cpp test_competition_utils.cpp
 //  cl /EHsc /std:c++17 /I"..\..\include\eigen3" /Fe:test_competition_utils.exe ^
 //     ../competition_utils.cpp test_competition_utils.cpp
 

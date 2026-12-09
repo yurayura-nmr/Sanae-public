@@ -1,4 +1,4 @@
-//  g++ -std=c++17 -Wall -Wextra -o test_heterobivalent_utils ../heterobivalent_utils.cpp test_heterobivalent_utils.cpp
+//  g++ -std=c++17 -Wall -Wextra -o bin/test_heterobivalent_utils ../heterobivalent_utils.cpp test_heterobivalent_utils.cpp
 
 #include "../heterobivalent_utils.h"
 

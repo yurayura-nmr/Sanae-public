@@ -1,4 +1,4 @@
-// g++ -std=c++17 -Wall -I../../include/eigen3/ -o test_bloch_relax ../Solution.cpp ../State.cpp ../Environment.cpp ../RungeKutta.cpp ../fileio.cpp ../bloch_relax.cpp test_bloch_relax.cpp
+// g++ -std=c++17 -Wall -I../../include/eigen3/ -o bin/test_bloch_relax ../Solution.cpp ../State.cpp ../Environment.cpp ../RungeKutta.cpp ../fileio.cpp ../bloch_relax.cpp test_bloch_relax.cpp
 
 #include "../bloch_relax.h"
 #include <iostream>
@@ -8,7 +8,7 @@
 #include <cmath>
 #include <string>
 
-// Helper to check if file exists and is non‑empty
+// Helper to check if file exists and is non-empty
 bool fileExistsAndNonEmpty(const std::string &filename)
 {
     std::ifstream f(filename);
@@ -68,7 +68,7 @@ int main()
     std::stringstream ssLast(lastLine);
     ssLast >> realLast >> imagLast;
     double magLast = std::sqrt(realLast * realLast + imagLast * imagLast);
-    // R2 values are 20 and 10, so after 0.2 s (20000 * 10µs) magnetization should be tiny
+    // R2 values are 20 and 10, so after 0.2 s (20000 * 10us) magnetization should be tiny
     assert(magLast < 0.1);
     std::cout << "Decay verified: |M+| at end = " << magLast << "\n";
 

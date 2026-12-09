@@ -1,16 +1,5 @@
 #include "Environment.h"
-//#include "Sanae.h"
 #include "State.h"
-
-// Unused but possible future idea
-// In private function, also calculate R1rho - basically just for my memory aid
-// Same for R2 in CPMG - Ulrich: basically monoexponential approximation to get exponential decay rate.
-// R1rho_eff = (- 1 / T_relax) * ln (I / I_0)
-
-// CPMG: R2 dispersion can detect exchange if k_ex ~~ 1/tau_CP
-//       tau_CP = 2 * tau (delay between 180-pulses in CPMG pulse sequence)
-// RC element averages contributions of in-phase and anti-phase coherences to R2
-// R2_eff = (- 1 / T_CPMG) * ln (I / I_0)
 
 namespace Sanae
 {
